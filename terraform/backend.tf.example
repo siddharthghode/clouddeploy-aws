@@ -1,0 +1,14 @@
+# =============================================================================
+# Optional Remote State Backend (Recommended for Team / Production Use)
+# Rename to backend.tf and replace placeholders with a pre-created S3 bucket.
+# =============================================================================
+
+# terraform {
+#   backend "s3" {
+#     bucket       = "your-org-terraform-state-bucket"
+#     key          = "clouddeploy/dev/terraform.tfstate"
+#     region       = "us-east-1"
+#     encrypt      = true
+#     use_lockfile = true
+#   }
+# }

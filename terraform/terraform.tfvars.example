@@ -1,0 +1,27 @@
+# =============================================================================
+# CloudDeploy Terraform Variables Example
+# Copy to terraform.tfvars (gitignored) and customize for your environment.
+# =============================================================================
+
+project_name = "clouddeploy"
+environment  = "dev"
+aws_region   = "us-east-1"
+
+# Restrict SSH strictly to your public IP (/32), or leave null to use AWS SSM only.
+# Check your IP with: curl -s https://checkip.amazonaws.com
+allowed_ssh_cidr = null
+key_name         = null
+
+# Cost-conscious Free Tier eligible defaults
+instance_type      = "t3.micro"
+root_volume_size   = 20
+enable_nat_gateway = false
+allocate_eip       = false
+
+# S3 Lifecycle & Cleanup
+backup_retention_days = 30
+s3_force_destroy      = false
+
+# Application Git Source
+github_repo_url = "https://github.com/siddharthghode/clouddeploy-aws.git"
+github_branch   = "main"

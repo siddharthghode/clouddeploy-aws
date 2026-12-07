@@ -1,0 +1,53 @@
+# Environment & secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Django
+app/staticfiles/
+app/media/
+db.sqlite3
+
+# Terraform
+terraform/**/.terraform/
+terraform/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform/terraform.tfvars.example
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.lock.hcl
+
+# Keys & TLS Certificates
+*.pem
+*.key
+*.crt
+*.csr
+nginx/certs/*
+!nginx/certs/.gitkeep
+
+# Backups & logs
+backups/
+*.sql.gz
+*.log
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
