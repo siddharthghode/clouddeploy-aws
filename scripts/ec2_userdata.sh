@@ -9,9 +9,14 @@ exec > >(tee /var/log/clouddeploy-bootstrap.log | logger -t clouddeploy-bootstra
 
 export DEBIAN_FRONTEND=noninteractive
 APP_DIR="/opt/clouddeploy"
+# Substituted by Terraform templatefile() in terraform/main.tf.
+# shellcheck disable=SC2154
 REPO_URL="${github_repo_url}"
+# shellcheck disable=SC2154
 BRANCH="${github_branch}"
+# shellcheck disable=SC2154
 S3_BUCKET="${s3_bucket_name}"
+# shellcheck disable=SC2154
 REGION="${aws_region}"
 
 echo "[bootstrap] Updating OS packages and installing prerequisites..."
@@ -32,6 +37,7 @@ install -m 0755 -d /etc/apt/keyrings
 curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
 chmod a+r /etc/apt/keyrings/docker.asc
 
+# shellcheck disable=SC1091
 CODENAME=$(. /etc/os-release && echo "$VERSION_CODENAME")
 ARCH=$(dpkg --print-architecture)
 echo "deb [arch=$ARCH signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $CODENAME stable" \
